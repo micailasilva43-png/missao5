@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convite Especial</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #f1e5ce, #e8e4dc);
+        font-family: "Montserrat", sans-serif;
+        color: #050505;
+      }
+
+      .card {
+        background: (#f1e5ce, #e8e4dc);
+        padding: 60px 50px;
+        border-radius: 12px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        max-width: 500px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+      }
+
+      button {
+        padding: 14px 32px;
+        border: 1px solid #b8a98f;
+        background: transparent;
+        color: #6d5f4b;
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.4s ease;
+      }
+
+      button:hover {
+        background: #b8a98f;
+        color: white;
+      }
+
+      #mensagem {
+        margin-top: 35px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        line-height: 1.8;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+      }
+
+      /* Dourado chique */
+      .dourado {
+        font-weight: 600;
+        font-size: 24px;
+        background: linear-gradient(45deg, #705412, #574c2a, #886d25);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      #botaoRevelar {
+        margin-top: 20px;
+        display: none;
+      }
+
+      #pedidoFinal {
+        margin-top: 25px;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>Um Convite Especial</h1>
+      <button id="botaoMissao" onclick="mostrarMensagem()">
+        Você recebeu uma missão
+      </button>
+
+      <div id="mensagem"></div>
+
+      <button id="botaoRevelar" onclick="revelarPedido()">
+        Revelar pedido
+      </button>
+
+      <div id="pedidoFinal"></div>
+    </div>
+
+    <script>
+      function mostrarMensagem() {
+        const mensagem = document.getElementById("mensagem");
+        const botaoRevelar = document.getElementById("botaoRevelar");
+
+        mensagem.innerHTML = `
+          Joice,<br><br>
+
+          Entre todos os laços que a vida nos permite escolher,<br>
+          alguns são eternos.<br><br>
+
+          A pequena <strong>Maya</strong>,<br>
+          tão cheia de amor e promessas,<br>
+          precisa de guias, proteção e presença.<br><br>
+
+          Com o coração cheio de carinho,<br>
+          fazemos a você um pedido especial:<br><br>
+        `;
+
+        mensagem.style.opacity = "1";
+        document.getElementById("botaoMissao").style.display = "none";
+        botaoRevelar.style.display = "inline-block";
+      }
+
+      function revelarPedido() {
+        const pedidoFinal = document.getElementById("pedidoFinal");
+
+        pedidoFinal.innerHTML = `
+          <span class="dourado">
+            Você aceita ser<br>
+            Madrinha da Maya?
+          </span><br><br>
+        `;
+
+        pedidoFinal.style.opacity = "1";
+        document.getElementById("botaoRevelar").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
